@@ -144,12 +144,22 @@ jobs:
           if [[ " $MODS " == *" distant_horizons "* ]]; then
             python3 - "$revision" <<'PY'
           import pathlib, sys
-          path = pathlib.Path("mods/distant_horizons/mixins/distant_horizons/horizon-mixin.toml")
+          import json
+          root = pathlib.Path("mods/distant_horizons")
+          path = root / "mixins/distant_horizons/horizon-mixin.toml"
           text = path.read_text()
           old = 'horizon_revision = "d009ebd140476b5bdc958c00f56a75e82abec691"'
           if text.count(old) != 1:
-              raise SystemExit("Distant Horizons compatibility pin not found exactly once")
+              raise SystemExit("Distant Horizons Horizon compatibility pin not found exactly once")
           path.write_text(text.replace(old, f'horizon_revision = "{sys.argv[1]}"'))
+          # The .hnmod also pins the horizon-mixins tool revision. Its upstream
+          # 0d6b103 pin is no longer fetchable; use the revision bundled with
+          # this exact launcher's native build implementation instead.
+          native = root / "horizon-native.json"
+          manifest = json.loads(native.read_text())
+          manifest["horizon"] = sys.argv[1]
+          manifest["mixins"] = "e8cd0aa38cffef49cb2e088ef716baa107148c02"
+          native.write_text(json.dumps(manifest, indent=2) + "\\n")
           PY
           fi
           # As in GitHub's source archive, which the launcher stages from: no links
