@@ -162,6 +162,10 @@ jobs:
           native.write_text(json.dumps(manifest, indent=2) + "\\n")
           PY
           fi
+          # horizon-mixins moved to a public fork; keep Cargo's old source URL,
+          # but resolve it to the fork that contains the pinned, verified revision.
+          git config --global url."https://github.com/brandonmathew/horizon-mixins".insteadOf \
+            "https://github.com/horizon-rust/horizon-mixins"
           # As in GitHub's source archive, which the launcher stages from: no links
           # (horizon-mixins refuses them), no git folder.
           find horizon -type l -print -delete
