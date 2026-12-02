@@ -35,6 +35,7 @@ jobs:
   pick:
     if: >-
       github.event_name == 'workflow_dispatch' ||
+      github.event_name == 'push' ||
       (github.event.issue.title == 'Native mods for iOS' &&
        contains(github.event.issue.body, '- [x] **Build now**'))
     runs-on: ubuntu-24.04
