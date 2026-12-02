@@ -169,13 +169,13 @@ jobs:
           from pathlib import Path
           path = Path("mods/distant_horizons/mixins/distant_horizons/bridge.rs")
           source = path.read_text()
-          old = "\\n".join([
+          old = chr(10).join([
               "    let Some(remote) = &mut game.remote else { return };",
               "    let Some(tree) = remote.commands.as_ref().and_then(with_commands) else { return };",
               "    remote.commands = Some(tree);",
               "    game.merge_remote_tree();",
           ])
-          new = "\\n".join([
+          new = chr(10).join([
               "    let Some(remote) = &mut game.remote else { return };",
               "    let Some(tree) = with_commands(&remote.chat_tree) else { return };",
               "    remote.chat_tree = tree;",
