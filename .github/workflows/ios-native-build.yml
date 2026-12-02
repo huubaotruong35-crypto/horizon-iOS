@@ -4,6 +4,8 @@
 name: iOS build with native mods
 
 on:
+  push:
+    branches: [dh-ios-port-test]
   workflow_dispatch:
     inputs:
       mods:
@@ -50,7 +52,7 @@ jobs:
         id: pick
         env:
           GH_TOKEN: ${{ github.token }}
-          TYPED: ${{ inputs.mods }}
+          TYPED: ${{ inputs.mods || (github.event_name == 'push' && 'distant_horizons') }}
           ISSUE: ${{ github.event.issue.number }}
           INSTANCE: ${{ inputs.instance }}
           NAME: ${{ inputs.name }}
