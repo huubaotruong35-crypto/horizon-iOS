@@ -1,8 +1,6 @@
-# Builds Horizon for iOS with native mods (packaging/ios/native-mods.md). An iPhone can't compile
-# code, so GitHub does: the mods ticked in the "Native mods for iOS" issue (or typed when run by
-# hand) are downloaded from Horizon's registry, checked, applied to the ios-build branch's source
-# by the launcher's own native-mod staging (horizon-mixins), and compiled for iOS on a Mac. The
-# .ipa is published as a pre-release and linked in the issue.
+# Builds Horizon for iOS with native mods. An iPhone can't compile code, so GitHub does:
+# the selected native mods are checked and staged onto the exact source branch selected for this
+# run by horizon-mixins, then compiled for iOS on a Mac. The .ipa is published as a pre-release.
 name: iOS build with native mods
 
 on:
