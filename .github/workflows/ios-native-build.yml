@@ -46,7 +46,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ios-build
+          ref: ${{ github.ref_name }}
           persist-credentials: false
       - name: Pick the mods
         id: pick
@@ -101,7 +101,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ios-build
+          ref: ${{ github.ref_name }}
           path: horizon
           persist-credentials: false
       - name: Linux libraries the launcher links
@@ -175,7 +175,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ios-build
+          ref: ${{ github.ref_name }}
           path: horizon
           persist-credentials: false
       - uses: actions/download-artifact@v4
