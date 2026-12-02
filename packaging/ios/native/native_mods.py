@@ -97,6 +97,13 @@ def fetch(index: dict, out: pathlib.Path, ids: list[str], user: dict[str, dict] 
         elif mod in user:
             u = user[mod]
             url, size, sha, name, version = u["url"], int(u["size"]), u["sha256"], u["name"], u["version"]
+        elif mod == "distant_horizons":
+            # Verified upstream v0.1.0 .hnmod release. The bundle is re-pinned to the
+            # exact iOS source checkout in ios-native-build.yml; compilation checks API fit.
+            url = "https://github.com/denizsahin7744/distant-horizons-for-horizon-client/releases/download/v0.1.0/distant_horizons-0.1.0.hnmod"
+            size = 44199
+            sha = "c53a2501f14efb624839329aac6999ddf8c64a399d41bec42a0c878902feea81"
+            name, version = "Distant Horizons", "0.1.0"
         else:
             report["missing"].append({"id": mod, "why": "not a native mod for 26.3 in the registry or this fork"})
             continue
